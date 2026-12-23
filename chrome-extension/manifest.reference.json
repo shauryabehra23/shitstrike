@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "SheetStreak Clipper",
+  "version": "0.1.0",
+  "description": "Send coding problems (title, topic, link, difficulty) from the current tab into SheetStreak Desktop.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47832/*",
+    "https://leetcode.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Add to SheetStreak"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*",
+        "https://www.geeksforgeeks.org/problems/*",
+        "https://takeuforward.org/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

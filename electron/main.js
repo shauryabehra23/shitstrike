@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { app, BrowserWindow, dialog, ipcMain, shell, WebContentsView } from "electron";
 import appConfig from "../app.config.js";
+import { startBridgeServer } from "./bridgeServer.js";
 import { getCandidateSheetsFolders, loadSheetsFromFolders } from "./folderLoader.js";
 import {
   isGeminiConfigured,
@@ -51,6 +52,7 @@ loadEnvFile();
 let mainWindow = null;
 let previewView = null;
 let store = null;
+let bridgeServer = null;
 
 function slugify(str) {
   return String(str || "")
@@ -112,6 +114,7 @@ function normalizeBounds(bounds) {
 function createMainWindow() {
   mainWindow = new BrowserWindow({
     title: appConfig.appName,
+    icon: path.join(__dirname, "assets", process.platform === "win32" ? "icon.ico" : "icon.png"),
     width: appConfig.window.width,
     height: appConfig.window.height,
     minWidth: appConfig.window.minWidth,
@@ -690,6 +693,14 @@ app.whenReady().then(() => {
   app.setName(appConfig.appName);
   store = createStore(app.getPath("userData"));
   registerIpcHandlers();
+  bridgeServer = startBridgeServer({
+    store,
+    onSheetsUpdated: (sheets) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send("sheets:updated", { sheets });
+      }
+    },
+  });
   createMainWindow();
 
   app.on("activate", () => {
@@ -701,6 +712,10 @@ app.whenReady().then(() => {
 
 app.on("window-all-closed", () => {
   closePreviewView();
+  if (bridgeServer) {
+    bridgeServer.close();
+    bridgeServer = null;
+  }
   if (process.platform !== "darwin") {
     app.quit();
   }

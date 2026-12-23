@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SheetStreak Clipper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>SheetStreak</span>
+        </div>
+        <div id="statusPill" class="status status-checking">Checking...</div>
+      </header>
+
+      <form id="clipForm" class="form">
+        <label class="field">
+          <span>Question Title</span>
+          <input id="titleInput" type="text" placeholder="e.g. Two Sum" required />
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Topic</span>
+            <input
+              id="topicInput"
+              type="text"
+              list="topicSuggestions"
+              placeholder="e.g. Arrays"
+            />
+            <datalist id="topicSuggestions"></datalist>
+          </label>
+
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="difficultySelect">
+              <option value="">Unspecified</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Question Link</span>
+          <input id="urlInput" type="url" placeholder="https://..." required />
+        </label>
+
+        <label class="field">
+          <span>Target Sheet</span>
+          <select id="sheetSelect" required>
+            <option value="">Loading sheets...</option>
+          </select>
+        </label>
+
+        <label id="newSheetField" class="field hidden">
+          <span>New Sheet Name</span>
+          <input id="newSheetInput" type="text" placeholder="e.g. My Favorites" />
+        </label>
+
+        <div class="actions">
+          <button id="retryBtn" type="button" class="btn-secondary hidden">Retry Connection</button>
+          <button id="submitBtn" type="submit" class="btn-primary">Add to SheetStreak</button>
+        </div>
+
+        <p id="feedback" class="feedback" role="status"></p>
+      </form>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

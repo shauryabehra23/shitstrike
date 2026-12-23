@@ -42,4 +42,9 @@ contextBridge.exposeInMainWorld("sheetStreakApi", {
     ipcRenderer.on("preview:event", listener);
     return () => ipcRenderer.removeListener("preview:event", listener);
   },
+  onSheetsUpdated: (callback) => {
+    const listener = (_event, data) => callback(data?.sheets || []);
+    ipcRenderer.on("sheets:updated", listener);
+    return () => ipcRenderer.removeListener("sheets:updated", listener);
+  },
 });

@@ -247,6 +247,7 @@ export interface DesktopBridge {
   previewClose: () => Promise<{ ok: boolean }>;
   previewOpenExternal: (url: string) => Promise<{ ok: boolean }>;
   onPreviewEvent: (cb: (event: PreviewEvent) => void) => () => void;
+  onSheetsUpdated?: (cb: (sheets: BackendSheet[]) => void) => () => void;
 }
 
 declare global {

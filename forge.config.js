@@ -4,6 +4,7 @@ export default {
   packagerConfig: {
     name: appConfig.appName,
     executableName: appConfig.appSlug,
+    icon: "./electron/assets/icon",
     asar: true,
     ignore: [
       /^\/src($|\/)/,
@@ -21,6 +22,7 @@ export default {
         name: appConfig.appSlug,
         authors: appConfig.appName,
         description: appConfig.appDescription,
+        setupIcon: "./electron/assets/icon.ico",
       },
     },
     {

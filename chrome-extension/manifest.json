@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "SheetStreak Clipper",
+  "version": "1.0.0",
+  "description": "Capture coding questions (title, topic, link, difficulty) from any site and send them to SheetStreak Desktop.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47832/*",
+    "https://leetcode.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Add to SheetStreak"
+  }
+}

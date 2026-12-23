@@ -332,6 +332,15 @@ export function TrackerProvider({ children }: { children: ReactNode }) {
   }, [hydrateFromBackendSheets]);
 
   useEffect(() => {
+    const unsubscribe = window.sheetStreakApi?.onSheetsUpdated?.((updatedSheets) => {
+      if (Array.isArray(updatedSheets)) {
+        hydrateFromBackendSheets(updatedSheets);
+      }
+    });
+    return () => unsubscribe?.();
+  }, [hydrateFromBackendSheets]);
+
+  useEffect(() => {
     if (!ready) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
